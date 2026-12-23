@@ -7,7 +7,7 @@ This orphan branch hosts **only** the project homepage for GitHub Pages:
 
 Primary deployment:
 
-- `https://math-ai-org.github.io/nanogptpro/`
+- `https://nanogptpro.github.io/nanogptpro/`
 
 The same lightweight page may also be consumed by `yfz.ai/blog`, but that is a
 secondary mirror/use case rather than the branch's purpose.
@@ -27,7 +27,7 @@ deployment.
 
 1. Edit `index.html` here on `website`. Keep it lightweight — homepage assets
    only. **Never merge `main` into this branch.**
-2. Deploy or refresh `https://math-ai-org.github.io/nanogptpro/` from this
+2. Deploy or refresh `https://nanogptpro.github.io/nanogptpro/` from this
    branch.
 3. If the page is mirrored into `yfz.ai`, re-pin that submodule and push a
    normal (non-force) commit:
