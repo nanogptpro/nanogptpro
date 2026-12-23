@@ -14,8 +14,8 @@ secondary mirror/use case rather than the branch's purpose.
 
 ## Why this branch exists
 
-The `main` branch of this repo ships the full release tree (`config/`, `data/`,
-`nanogptpro/`, and the ~16k-file `lm-evaluation-harness/`). The homepage does
+The `main` branch of this repo ships the full release tree (`nanogptpro/config/`,
+`data_recipes/`, and the ~16k-file `lm-evaluation-harness/`). The homepage does
 not need that payload. Keeping the GitHub Pages branch as a tiny orphan branch
 makes the public website fast to fetch and deploy.
 
