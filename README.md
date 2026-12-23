@@ -43,10 +43,10 @@ The matching training recipes live under `nanogptpro/config/`.
 Download the release wheel and install it into a Python 3.14 environment:
 
 ```bash
-git clone https://github.com/math-ai-org/nanogptpro.git
+git clone https://github.com/nanogptpro/nanogptpro.git
 cd nanogptpro
 
-curl -LO https://github.com/math-ai-org/nanogptpro/releases/download/v1.0.0/nanogptpro-1.0.0-cp314-cp314-linux_x86_64.whl
+curl -LO https://github.com/nanogptpro/nanogptpro/releases/download/v1.0.0/nanogptpro-1.0.0-cp314-cp314-linux_x86_64.whl
 
 uv venv --python 3.14 .venv
 source .venv/bin/activate
@@ -269,9 +269,9 @@ If you use NanoGPT Pro in research, please cite:
 ```bibtex
 @misc{nanogptpro2026,
   title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Training and Evaluation Suite},
-  author  = {Team Math-AI},
-  journal = {math-ai-org.github.io},
+  author  = {Yifan Zhang and {NanoGPT Pro Contributors}},
+  journal = {nanogptpro.github.io},
   year    = {2026},
-  url     = {https://github.com/math-ai-org/nanogptpro}
+  url     = {https://github.com/nanogptpro/nanogptpro}
 }
 ```
