@@ -192,6 +192,7 @@ If you use NanoGPT Pro in research, please cite:
   title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Research Suite},
   author  = {Yifan Zhang and {NanoGPT Pro Contributors}},
   journal = {nanogptpro.github.io},
+  month   = {May},
   year    = {2026},
   url     = {https://github.com/nanogptpro/nanogptpro}
 }
