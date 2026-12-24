@@ -1,7 +1,8 @@
 # NanoGPT Pro
 
-NanoGPT Pro ships as a compiled training and inference runtime. Install the
-binary release wheel, then use this repository for the assets that go with it:
+NanoGPT Pro is a multi-architecture NanoGPT research suite, released as a
+compiled wheel. Install the binary release wheel, then use this repository for
+the assets that go with it:
 
 - `nanogptpro/config/`: the JSON training configuration catalog.
 - `data_recipes/`: dataset preprocessing entrypoints and the data-format
@@ -268,7 +269,7 @@ If you use NanoGPT Pro in research, please cite:
 
 ```bibtex
 @misc{nanogptpro2026,
-  title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Training and Evaluation Suite},
+  title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Research Suite},
   author  = {Yifan Zhang and {NanoGPT Pro Contributors}},
   journal = {nanogptpro.github.io},
   year    = {2026},
