@@ -6,7 +6,7 @@
   <title>NanoGPT Pro — A Multi-Architecture NanoGPT Research Suite</title>
   <meta name="description" content="NanoGPT Pro is a multi-architecture NanoGPT research suite, released as a compiled wheel, covering modern transformer and fast-weight language model architectures.">
   <meta property="og:title" content="NanoGPT Pro — A Multi-Architecture NanoGPT Research Suite"/>
-  <meta property="og:description" content="Pretrain and benchmark modern transformer and fast-weight language models — softmax attention plus the Fast Weight Attention (FWA) framework and its implementations: DeltaNet, Gated DeltaNet, Mamba 2/3, Lightning Attention, and Falcon — with Triton kernels and a bundled LM Evaluation Harness."/>
+  <meta property="og:description" content="Run and benchmark modern transformer and fast-weight language models — softmax attention plus the Fast Weight Attention (FWA) framework and its implementations: DeltaNet, Gated DeltaNet, Mamba 2/3, Lightning Attention, and Falcon — with Triton kernels and a bundled LM Evaluation Harness."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://nanogptpro.github.io/nanogptpro/"/>
   <link rel="canonical" href="https://nanogptpro.github.io/nanogptpro/">
@@ -264,7 +264,7 @@
   <header class="hero is-medium">
     <div class="hero-body"><div class="container has-text-centered">
       <h1 class="title">NanoGPT Pro</h1>
-      <h2 class="subtitle is-hero-subtitle"><span class="highlight">A Multi-Architecture NanoGPT Research Suite</span><br>Pretrain and benchmark modern transformer and fast-weight language models &mdash; from MHA with RoPE to the <span class="highlight">Fast Weight Attention</span> framework and its implementations (DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and the Falcon family) &mdash; with hand-written Triton kernels, a bundled LM Evaluation Harness, and source or wheel install paths.</h2>
+      <h2 class="subtitle is-hero-subtitle"><span class="highlight">A Multi-Architecture NanoGPT Research Suite</span><br>Run and benchmark modern transformer and fast-weight language models &mdash; from MHA with RoPE to the <span class="highlight">Fast Weight Attention</span> framework and its implementations (DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and the Falcon family) &mdash; with hand-written Triton kernels, a bundled LM Evaluation Harness, and a compiled wheel release.</h2>
       <div class="project-links">
           <a href="https://github.com/nanogptpro/nanogptpro" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
           <a href="#citation" aria-label="Citation"><i class="fas fa-quote-right"></i></a>
@@ -278,14 +278,14 @@
     <section id="overview" class="section content-section"><div class="container">
       <h2 class="section-title">Overview</h2>
       <div class="content">
-        <p><strong>NanoGPT Pro</strong> is a multi-architecture NanoGPT research suite, released as a compiled wheel, for training, running, and evaluating NanoGPT checkpoints across a broad zoo of attention and linear-attention architectures. It packages config-driven pretraining, dataset preparation scripts, and a standardized evaluation bridge so you can go from raw text to benchmarked language model on a single multi-GPU node.</p>
-        <p>The runtime ships as a <strong>Linux x86_64 CPython&nbsp;3.14</strong> wheel. The public repository holds the assets that go with it: the JSON training configuration catalog under <code>nanogptpro/config/</code>, the <code>data_recipes/</code> preprocessing scripts for OpenWebText and FineWeb-EDU, and the NanoGPT Pro <code>lm-evaluation-harness</code> bridge.</p>
+        <p><strong>NanoGPT Pro</strong> is a multi-architecture NanoGPT research suite, released as a compiled wheel, for running and evaluating NanoGPT checkpoints across a broad zoo of attention and linear-attention architectures. It packages an inference runtime and a standardized evaluation bridge, so one install loads a checkpoint, generates from it and benchmarks it.</p>
+        <p>The runtime ships as a <strong>Linux x86_64 CPython&nbsp;3.14</strong> wheel. The public repository holds the NanoGPT Pro <code>lm-evaluation-harness</code> bridge that goes with it.</p>
       </div>
     </div></section>
     <section id="quickstart" class="section content-section"><div class="container">
       <h2 class="section-title">Quick Start</h2>
       <div class="content">
-        <p>Requires Linux x86_64, Python&nbsp;3.14 and <code>uv</code>. For GPU training or inference, use a CUDA-capable PyTorch environment. Clone the release repository for its configs, data recipes and evaluation harness, then download the release wheel and install it:</p>
+        <p>Requires Linux x86_64, Python&nbsp;3.14 and <code>uv</code>. For GPU inference, use a CUDA-capable PyTorch environment. Clone the release repository for its evaluation harness, then download the release wheel and install it:</p>
 <pre><code>git clone https://github.com/nanogptpro/nanogptpro.git
 cd nanogptpro
 
@@ -296,23 +296,31 @@ source .venv/bin/activate
 uv pip install ./nanogptpro-1.0.0-cp314-cp314-linux_x86_64.whl
 
 python -c "import nanogptpro; print(nanogptpro.__version__)"
-nanogptpro-generate --help
-nanogptpro-train-openwebtext --help</code></pre>
-        <p>Train the reference <code>gpt-mha-rope</code> model on OpenWebText. Each training command takes one config: a catalog name compiled into the wheel, or a path to a JSON record under <code>nanogptpro/config/</code>.</p>
-<pre><code>nanogptpro-train-openwebtext \
-  train_gpt_mha_rope_small_adam_50BT_ctx1024_80g4 \
-  --wandb_log=False</code></pre>
-        <p>The same run from the checked-in JSON record:</p>
-<pre><code>nanogptpro-train-openwebtext \
-  nanogptpro/config/text/train_gpt_mha_rope_small_adam_50BT_ctx1024_80g4.json \
-  --wandb_log=False</code></pre>
-        <p>Configs are JSON records; Python configuration files are not supported. Override any value for one run with <code>--name=value</code>. Generated datasets default to the untracked <code>data_files/</code> root (set <code>NANOGPT_DATA_ROOT</code> to move it), and run artifacts go under <code>output</code>. The <a href="https://github.com/nanogptpro/nanogptpro/blob/main/README.md">README</a> covers inference, data preparation and evaluation.</p>
+nanogptpro-generate --help</code></pre>
+        <p>Generate from a local checkpoint directory. Use <code>--device cpu --dtype float32</code> for a CPU smoke test.</p>
+<pre><code>nanogptpro-generate \
+  --model-id gpt-mha-rope \
+  --checkpoint /path/to/checkpoint \
+  --prompt "The theorem states that" \
+  --max-new-tokens 128 \
+  --device cuda \
+  --dtype bfloat16</code></pre>
+        <p>Evaluate the same checkpoint with the bundled harness:</p>
+<pre><code>uv pip install -e "./lm-evaluation-harness[hf]"
+
+bash lm-evaluation-harness/test.sh \
+  /path/to/checkpoint \
+  auto \
+  0 \
+  results/checkpoint \
+  arc_easy,hellaswag</code></pre>
+        <p>The checkpoint directory holds a Hugging Face style <code>config.json</code> and model weights. The <a href="https://github.com/nanogptpro/nanogptpro/blob/main/README.md">README</a> covers tokenizer options, the Python API and the evaluation arguments.</p>
       </div>
     </div></section>
     <section id="architectures" class="section content-section"><div class="container">
       <h2 class="section-title">Architecture Zoo</h2>
       <div class="content">
-        <p>NanoGPT Pro is organized around <strong>Fast Weight Attention (FWA)</strong> &mdash; a unifying framework that casts recurrent state writes as online learning rules. <strong>DeltaNet</strong>, <strong>Mamba</strong>, <strong>Lightning Attention</strong>, and the project's own <strong>Falcon</strong> family are concrete implementations of this framework, alongside standard softmax-attention baselines. Every architecture is a JSON training configuration under <code>nanogptpro/config/</code> sharing one training and evaluation pipeline.</p>
+        <p>NanoGPT Pro is organized around <strong>Fast Weight Attention (FWA)</strong> &mdash; a unifying framework that casts recurrent state writes as online learning rules. <strong>DeltaNet</strong>, <strong>Mamba</strong>, <strong>Lightning Attention</strong>, and the project's own <strong>Falcon</strong> family are concrete implementations of this framework, alongside standard softmax-attention baselines. Every architecture is a model ID in one registry and shares one inference and evaluation path.</p>
         <div class="table-container">
           <table class="table">
             <thead><tr><th>Family</th><th>Implementations</th><th>Notes</th></tr></thead>
@@ -330,11 +338,11 @@ nanogptpro-train-openwebtext --help</code></pre>
       <h2 class="section-title">Features</h2>
       <div class="columns is-multiline">
           <div class="column is-4"><div class="pillar-box"><strong>Triton Kernels</strong><p style="margin:.5rem 0 0">Hand-written forward and backward Triton kernels for chunked linear attention and Fast Weight Attention, with fp32/bf16-safe numerics &mdash; no fp64 anywhere.</p></div></div>
-          <div class="column is-4"><div class="pillar-box"><strong>Architecture Zoo</strong><p style="margin:.5rem 0 0">One pipeline: softmax attention (MHA/RoPE, ALiBi, GRAPE, GQA, MQA, MLA, TPA) plus the Fast Weight Attention framework &mdash; DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and Falcon-1/2/3 &amp; 1A/2A/3A.</p></div></div>
-          <div class="column is-4"><div class="pillar-box"><strong>Multi-GPU Training</strong><p style="margin:.5rem 0 0">Data-parallel pretraining via <code>torchrun</code>, tuned for 8&times;80G A100/H100 nodes with gradient accumulation and large global batches.</p></div></div>
-          <div class="column is-4"><div class="pillar-box"><strong>Large-Scale Data</strong><p style="margin:.5rem 0 0">Streaming and pre-tokenized pipelines for OpenWebText and FineWeb-EDU, plus arithmetic toy tasks for fast iteration.</p></div></div>
+          <div class="column is-4"><div class="pillar-box"><strong>Architecture Zoo</strong><p style="margin:.5rem 0 0">One registry: softmax attention (MHA/RoPE, ALiBi, GRAPE, GQA, MQA, MLA, TPA) plus the Fast Weight Attention framework &mdash; DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and Falcon-1/2/3 &amp; 1A/2A/3A.</p></div></div>
+          <div class="column is-4"><div class="pillar-box"><strong>Inference Runtime</strong><p style="margin:.5rem 0 0"><code>nanogptpro-generate</code> and a Python <code>LLM</code> API load a checkpoint by model ID and generate in bf16 on CUDA or float32 on CPU.</p></div></div>
+          <div class="column is-4"><div class="pillar-box"><strong>Tokenizers</strong><p style="margin:.5rem 0 0">Tokenizer hints are read from the checkpoint <code>config.json</code>; GPT-2/tiktoken encodings and Hugging Face tokenizers can also be passed explicitly.</p></div></div>
           <div class="column is-4"><div class="pillar-box"><strong>Standardized Evaluation</strong><p style="margin:.5rem 0 0">A bundled LM Evaluation Harness bridge resolves NanoGPT Pro checkpoints automatically and benchmarks them on tasks like ARC and HellaSwag.</p></div></div>
-          <div class="column is-4"><div class="pillar-box"><strong>Wheel Release</strong><p style="margin:.5rem 0 0">An audited Linux CPython&nbsp;3.14 wheel carries the compiled runtime; the repository adds the JSON config catalog, data recipes, and the evaluation harness.</p></div></div>
+          <div class="column is-4"><div class="pillar-box"><strong>Wheel Release</strong><p style="margin:.5rem 0 0">An audited Linux CPython&nbsp;3.14 wheel carries the compiled runtime; the repository adds the evaluation harness.</p></div></div>
       </div>
     </div></section>
     <section id="citation" class="section content-section"><div class="container">

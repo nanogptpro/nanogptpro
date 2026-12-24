@@ -14,9 +14,8 @@ Primary deployment:
 
 ## Why this branch exists
 
-The `main` branch of this repo ships the full release tree (`nanogptpro/config/`,
-`data_recipes/`, and the ~16k-file `lm-evaluation-harness/`). The homepage does
-not need that payload. Keeping the GitHub Pages branch as a tiny orphan branch
+The `main` branch of this repo ships the release tree (the README and the
+~16k-file `lm-evaluation-harness/`). The homepage does not need that payload. Keeping the GitHub Pages branch as a tiny orphan branch
 makes the public website fast to fetch and deploy.
 
 ## Maintenance
