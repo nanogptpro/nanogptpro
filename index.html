@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NanoGPT Pro — Multi-Architecture NanoGPT Training &amp; Evaluation Suite</title>
-  <meta name="description" content="NanoGPT Pro is a compiled runtime, released as a wheel, for training, inference, and evaluation across modern transformer and fast-weight language model architectures.">
-  <meta property="og:title" content="NanoGPT Pro — Multi-Architecture NanoGPT Training &amp; Evaluation Suite"/>
+  <title>NanoGPT Pro — A Multi-Architecture NanoGPT Research Suite</title>
+  <meta name="description" content="NanoGPT Pro is a multi-architecture NanoGPT research suite, released as a compiled wheel, covering modern transformer and fast-weight language model architectures.">
+  <meta property="og:title" content="NanoGPT Pro — A Multi-Architecture NanoGPT Research Suite"/>
   <meta property="og:description" content="Pretrain and benchmark modern transformer and fast-weight language models — softmax attention plus the Fast Weight Attention (FWA) framework and its implementations: DeltaNet, Gated DeltaNet, Mamba 2/3, Lightning Attention, and Falcon — with Triton kernels and a bundled LM Evaluation Harness."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://nanogptpro.github.io/nanogptpro/"/>
@@ -264,7 +264,7 @@
   <header class="hero is-medium">
     <div class="hero-body"><div class="container has-text-centered">
       <h1 class="title">NanoGPT Pro</h1>
-      <h2 class="subtitle is-hero-subtitle"><span class="highlight">A Multi-Architecture NanoGPT Training &amp; Evaluation Suite</span><br>Pretrain and benchmark modern transformer and fast-weight language models &mdash; from MHA with RoPE to the <span class="highlight">Fast Weight Attention</span> framework and its implementations (DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and the Falcon family) &mdash; with hand-written Triton kernels, a bundled LM Evaluation Harness, and source or wheel install paths.</h2>
+      <h2 class="subtitle is-hero-subtitle"><span class="highlight">A Multi-Architecture NanoGPT Research Suite</span><br>Pretrain and benchmark modern transformer and fast-weight language models &mdash; from MHA with RoPE to the <span class="highlight">Fast Weight Attention</span> framework and its implementations (DeltaNet, Gated DeltaNet, Mamba&nbsp;2/3, Lightning Attention, and the Falcon family) &mdash; with hand-written Triton kernels, a bundled LM Evaluation Harness, and source or wheel install paths.</h2>
       <div class="project-links">
           <a href="https://github.com/nanogptpro/nanogptpro" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
           <a href="#citation" aria-label="Citation"><i class="fas fa-quote-right"></i></a>
@@ -278,7 +278,7 @@
     <section id="overview" class="section content-section"><div class="container">
       <h2 class="section-title">Overview</h2>
       <div class="content">
-        <p><strong>NanoGPT Pro</strong> is a compiled training and inference runtime, released as a wheel, for training, running, and evaluating NanoGPT checkpoints across a broad zoo of attention and linear-attention architectures. It packages config-driven pretraining, dataset preparation scripts, and a standardized evaluation bridge so you can go from raw text to benchmarked language model on a single multi-GPU node.</p>
+        <p><strong>NanoGPT Pro</strong> is a multi-architecture NanoGPT research suite, released as a compiled wheel, for training, running, and evaluating NanoGPT checkpoints across a broad zoo of attention and linear-attention architectures. It packages config-driven pretraining, dataset preparation scripts, and a standardized evaluation bridge so you can go from raw text to benchmarked language model on a single multi-GPU node.</p>
         <p>The runtime ships as a <strong>Linux x86_64 CPython&nbsp;3.14</strong> wheel. The public repository holds the assets that go with it: the JSON training configuration catalog under <code>nanogptpro/config/</code>, the <code>data_recipes/</code> preprocessing scripts for OpenWebText and FineWeb-EDU, and the NanoGPT Pro <code>lm-evaluation-harness</code> bridge.</p>
       </div>
     </div></section>
@@ -334,14 +334,14 @@ nanogptpro-train-openwebtext --help</code></pre>
           <div class="column is-4"><div class="pillar-box"><strong>Multi-GPU Training</strong><p style="margin:.5rem 0 0">Data-parallel pretraining via <code>torchrun</code>, tuned for 8&times;80G A100/H100 nodes with gradient accumulation and large global batches.</p></div></div>
           <div class="column is-4"><div class="pillar-box"><strong>Large-Scale Data</strong><p style="margin:.5rem 0 0">Streaming and pre-tokenized pipelines for OpenWebText and FineWeb-EDU, plus arithmetic toy tasks for fast iteration.</p></div></div>
           <div class="column is-4"><div class="pillar-box"><strong>Standardized Evaluation</strong><p style="margin:.5rem 0 0">A bundled LM Evaluation Harness bridge resolves NanoGPT Pro checkpoints automatically and benchmarks them on tasks like ARC and HellaSwag.</p></div></div>
-          <div class="column is-4"><div class="pillar-box"><strong>Wheel Release</strong><p style="margin:.5rem 0 0">An audited Linux CPython&nbsp;3.14 wheel carries the training and inference runtime; the repository adds the JSON config catalog, data recipes, and the evaluation harness.</p></div></div>
+          <div class="column is-4"><div class="pillar-box"><strong>Wheel Release</strong><p style="margin:.5rem 0 0">An audited Linux CPython&nbsp;3.14 wheel carries the compiled runtime; the repository adds the JSON config catalog, data recipes, and the evaluation harness.</p></div></div>
       </div>
     </div></section>
     <section id="citation" class="section content-section"><div class="container">
       <h2 class="section-title">Citation</h2>
       <div class="content"><p>If you use NanoGPT Pro in research, please cite:</p>
 <pre id="cite-bibtex"><code>@misc{nanogptpro2026,
-  title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Training and Evaluation Suite},
+  title   = {NanoGPT Pro: A Multi-Architecture NanoGPT Research Suite},
   author  = {Yifan Zhang and {NanoGPT Pro Contributors}},
   journal = {nanogptpro.github.io},
   year    = {2026},
